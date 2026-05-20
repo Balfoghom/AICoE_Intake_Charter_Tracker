@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #111827;
+  background: #f8fafc;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-md border border-app-border bg-white px-3 py-2 text-sm text-app-slate outline-none transition focus:border-app-blue focus:ring-2 focus:ring-blue-100;
+  }
+
+  .icon-button {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-md border border-app-border bg-white text-app-slate transition hover:bg-slate-50;
+  }
+
+  .action-button {
+    @apply inline-flex items-center gap-2 rounded-md border border-app-border bg-white px-3 py-2 text-sm font-semibold text-app-slate hover:bg-slate-50;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #charter-print-area,
+  #charter-print-area * {
+    visibility: visible;
+  }
+
+  #charter-print-area {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
